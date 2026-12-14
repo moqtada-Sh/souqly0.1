@@ -1,0 +1,24 @@
+# Local services for the Souqly backend. MySQL is NOT here: it is the remote course
+# server, reached through the SSH tunnel (127.0.0.1:13306).
+#   docker compose -f ops/docker-compose.yml up -d
+name: souqly
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: souqly-redis
+    # Carts and sessions only. AOF so carts survive a container restart.
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction']
+    ports:
+      - '127.0.0.1:6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  redis-data:
