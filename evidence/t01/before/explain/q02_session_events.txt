@@ -1,0 +1,10 @@
+rank 2 — session timeline / cart recovery (GET /me/session)
+calls=3 total_s=75.5 avg_ms=25153.5 p95_ms=26302.7 rows_examined=131,999,992 rows_sent=16 examined/sent=8,250,000 no_index=3
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ id, event_type, product_id, occurred_at FROM events
+ WHERE session_id = '56a13e97dbbcd8777a5f70f95a125d0c' ORDER BY occurred_at   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (cost=4.25e+6 rows=2e+6) (actual time=28072..28072 rows=5 loops=1)
+    -> Sort: `events`.occurred_at, limit input to 2001000 row(s) per chunk  (cost=4.25e+6 rows=41.6e+6) (actual time=28072..28072 rows=5 loops=1)
+        -> Filter: (`events`.session_id = '56a13e97dbbcd8777a5f70f95a125d0c')  (cost=4.25e+6 rows=41.6e+6) (actual time=21719..28072 rows=5 loops=1)
+            -> Table scan on events  (cost=4.25e+6 rows=41.6e+6) (actual time=2.08..24717 rows=44e+6 loops=1)

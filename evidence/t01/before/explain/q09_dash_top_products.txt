@@ -1,0 +1,17 @@
+rank 9 — merchant dashboard top products (GET /merchant/dashboard)
+calls=3 total_s=1.0 avg_ms=332.8 p95_ms=398.1 rows_examined=31,673 rows_sent=30 examined/sent=1,056 sort_rows=30 tmp=3
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ oi.product_id, p.title, SUM(oi.quantity) AS units, SUM(oi.line_total) AS revenue
+ FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id
+ WHERE o.store_id = 114 AND o.created_at >= '2026-08-13 23:59:49' GROUP BY oi.product_id, p.title ORDER BY revenue DESC LIMIT 10
+
+-> Limit: 10 row(s)  (actual time=291..291 rows=10 loops=1)
+    -> Sort: revenue DESC, limit input to 10 row(s) per chunk  (actual time=291..291 rows=10 loops=1)
+        -> Table scan on <temporary>  (actual time=291..291 rows=180 loops=1)
+            -> Aggregate using temporary table  (actual time=291..291 rows=180 loops=1)
+                -> Nested loop inner join  (cost=28396 rows=13349) (actual time=40.1..287 rows=1150 loops=1)
+                    -> Nested loop inner join  (cost=19325 rows=13349) (actual time=40.1..282 rows=1150 loops=1)
+                        -> Filter: (o.created_at >= TIMESTAMP'2026-08-13 23:59:49')  (cost=4641 rows=5459) (actual time=38.4..40.4 rows=489 loops=1)
+                            -> Index lookup on o using fk_orders_store (store_id=114)  (cost=4641 rows=16380) (actual time=1.14..39.3 rows=9102 loops=1)
+                        -> Index lookup on oi using fk_items_order (order_id=o.id)  (cost=2.45 rows=2.45) (actual time=0.491..0.493 rows=2.35 loops=489)
+                    -> Single-row index lookup on p using PRIMARY (id=oi.product_id)  (cost=0.58 rows=1) (actual time=0.00377..0.00383 rows=1 loops=1150)

@@ -1,0 +1,12 @@
+rank 8 — merchant dashboard daily sales chart (GET /merchant/dashboard)
+calls=6 total_s=1.0 avg_ms=168.0 p95_ms=549.5 rows_examined=60,640 rows_sent=180 examined/sent=337 sort_rows=180 tmp=6
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ DATE(created_at) AS d, COUNT(*) AS orders, SUM(total) AS revenue FROM orders
+ WHERE store_id = 43 AND created_at >= '2026-08-13 23:59:49' GROUP BY d ORDER BY d   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (actual time=80.4..80.4 rows=30 loops=1)
+    -> Sort: d, limit input to 2001000 row(s) per chunk  (actual time=80.4..80.4 rows=30 loops=1)
+        -> Table scan on <temporary>  (actual time=80.4..80.4 rows=30 loops=1)
+            -> Aggregate using temporary table  (actual time=80.4..80.4 rows=30 loops=1)
+                -> Filter: (orders.created_at >= TIMESTAMP'2026-08-13 23:59:49')  (cost=16005 rows=18828) (actual time=76.2..80 rows=1755 loops=1)
+                    -> Index lookup on orders using fk_orders_store (store_id=43)  (cost=16005 rows=56490) (actual time=0.632..78.5 rows=32876 loops=1)

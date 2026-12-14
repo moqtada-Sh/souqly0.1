@@ -1,0 +1,36 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Secrets: every .env is local only; the .example files are committed
+.env
+.env.*
+!.env.example
+*.local.md
+*.local.json
+
+# Logs and OS noise
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# Evidence: keep the summaries (md/csv/txt), not raw dumps
+evidence/**/raw/
+evidence/**/*.raw.*
+evidence/**/*.dump
+evidence/**/*.sql.gz
+evidence/**/*.ibd
+
+# Backups (T07) never go to git
+ops/backups/
+*.sql.gz
+*.xbstream
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,12 @@
+rank 4 — platform admin daily GMV (GET /admin/reports/daily)
+calls=3 total_s=11.6 avg_ms=3853.2 p95_ms=7244.4 rows_examined=18,000,090 rows_sent=90 examined/sent=200,001 no_index=3
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ DATE(created_at) AS d, COUNT(*) AS orders, SUM(total) AS gmv FROM orders
+ WHERE created_at >= '2026-08-13 23:59:49' GROUP BY d ORDER BY d   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (actual time=4023..4023 rows=30 loops=1)
+    -> Sort: d, limit input to 2001000 row(s) per chunk  (actual time=4023..4023 rows=30 loops=1)
+        -> Table scan on <temporary>  (actual time=4023..4023 rows=30 loops=1)
+            -> Aggregate using temporary table  (actual time=4023..4023 rows=30 loops=1)
+                -> Filter: (orders.created_at >= TIMESTAMP'2026-08-13 23:59:49')  (cost=588707 rows=1.9e+6) (actual time=3790..3937 rows=315166 loops=1)
+                    -> Table scan on orders  (cost=588707 rows=5.71e+6) (actual time=0.15..3621 rows=6e+6 loops=1)

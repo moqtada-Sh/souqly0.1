@@ -1,0 +1,11 @@
+rank 3 — merchant dashboard funnel (GET /merchant/dashboard)
+calls=3 total_s=63.6 avg_ms=21186.4 p95_ms=23988.3 rows_examined=131,999,976 rows_sent=21 examined/sent=6,285,713 no_index=3
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ event_type, COUNT(*) AS n FROM events
+ WHERE store_id = 48 AND occurred_at >= '2026-09-06 00:11:57' GROUP BY event_type   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (actual time=25877..25877 rows=7 loops=1)
+    -> Table scan on <temporary>  (actual time=25877..25877 rows=7 loops=1)
+        -> Aggregate using temporary table  (actual time=25877..25877 rows=7 loops=1)
+            -> Filter: ((`events`.store_id = 48) and (`events`.occurred_at >= TIMESTAMP'2026-09-06 00:11:57'))  (cost=4.25e+6 rows=1.39e+6) (actual time=25519..25874 rows=2737 loops=1)
+                -> Table scan on events  (cost=4.25e+6 rows=41.6e+6) (actual time=2.26..23144 rows=44e+6 loops=1)

@@ -1,0 +1,10 @@
+rank 10 — marketplace search (GET /search?q=)
+calls=9 total_s=0.6 avg_ms=69.7 p95_ms=125.9 rows_examined=540,225 rows_sent=216 examined/sent=2,501 no_index=9 sort_rows=216
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ id, store_id, title, price FROM products
+ WHERE is_active = 1 AND title LIKE '%deluxe%' ORDER BY price LIMIT 24
+
+-> Limit: 24 row(s)  (cost=6230 rows=24) (actual time=81.4..81.4 rows=24 loops=1)
+    -> Sort: products.price, limit input to 24 row(s) per chunk  (cost=6230 rows=59879) (actual time=81.4..81.4 rows=24 loops=1)
+        -> Filter: ((products.is_active = 1) and (products.title like '%deluxe%'))  (cost=6230 rows=59879) (actual time=0.805..80.5 rows=3833 loops=1)
+            -> Table scan on products  (cost=6230 rows=59879) (actual time=0.792..63.3 rows=60001 loops=1)

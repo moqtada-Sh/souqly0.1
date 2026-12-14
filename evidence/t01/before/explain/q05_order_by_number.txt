@@ -1,0 +1,12 @@
+rank 5 — order detail by number (GET /me/orders/:number)
+calls=12 total_s=11.2 avg_ms=935.1 p95_ms=4168.7 rows_examined=1,907,727 rows_sent=12 examined/sent=158,977 no_index=0
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ id, store_id, status, subtotal, shipping_fee, discount, total, created_at FROM orders
+ WHERE store_id = 112 AND order_number = 'S112-00002832'   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (cost=4408 rows=1695) (actual time=15.6..54.1 rows=1 loops=1)
+    -> Filter: (orders.order_number = 'S112-00002832')  (cost=4408 rows=1695) (actual time=15.6..54.1 rows=1 loops=1)
+        -> Index lookup on orders using fk_orders_store (store_id=112)  (cost=4408 rows=16952) (actual time=1.32..51.6 rows=9404 loops=1)
+
+Note: this sample hit a small store (9,404 orders). Across the 12 calls the average was 158,977 rows
+examined per call and p95 4.2 s: big stores pay most (tenant skew, T03).

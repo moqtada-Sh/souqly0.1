@@ -1,0 +1,14 @@
+rank 7 — merchant dashboard payment mix (GET /merchant/dashboard)
+calls=3 total_s=1.9 avg_ms=619.3 p95_ms=1819.7 rows_examined=27,033 rows_sent=34 examined/sent=795 tmp=3
+
+EXPLAIN ANALYZE SELECT /*+ MAX_EXECUTION_TIME(120000) */ p.provider, p.status, COUNT(*) AS n, SUM(p.amount) AS amount
+ FROM payments p JOIN orders o ON o.id = p.order_id
+ WHERE o.store_id = 190 AND o.created_at >= '2026-08-13 23:59:49' GROUP BY p.provider, p.status   (+ LIMIT 0, 2001000 added by DBeaver)
+
+-> Limit: 2001000 row(s)  (actual time=52.7..52.7 rows=10 loops=1)
+    -> Table scan on <temporary>  (actual time=52.7..52.7 rows=10 loops=1)
+        -> Aggregate using temporary table  (actual time=52.7..52.7 rows=10 loops=1)
+            -> Nested loop inner join  (cost=1024 rows=528) (actual time=5.6..52 rows=88 loops=1)
+                -> Filter: (o.created_at >= TIMESTAMP'2026-08-13 23:59:49')  (cost=443 rows=521) (actual time=4.6..4.75 rows=90 loops=1)
+                    -> Index lookup on o using fk_orders_store (store_id=190)  (cost=443 rows=1563) (actual time=0.513..4.61 rows=1563 loops=1)
+                -> Index lookup on p using fk_payments_order (order_id=o.id)  (cost=1.01 rows=1.01) (actual time=0.522..0.524 rows=0.978 loops=90)
