@@ -22,7 +22,13 @@ main()
   .catch((err: unknown) => {
     const e = err as { code?: string; message?: string };
     console.error(`DB ping FAILED: ${e.code ?? ''} ${e.message ?? String(err)}`);
-    console.error('Is the SSH tunnel open?  ssh -N -L 13306:127.0.0.1:3306 dbadmin@<server>');
+    if (e.code === 'ER_ACCESS_DENIED_ERROR') {
+      console.error(
+        'The tunnel works; the server rejected the credentials: check DB_USER / DB_PASSWORD in backend/.env',
+      );
+    } else {
+      console.error('Is the SSH tunnel open?  ssh -N -L 13306:127.0.0.1:3306 dbadmin@<server>');
+    }
     process.exitCode = 1;
   })
   .finally(() => closePool());
