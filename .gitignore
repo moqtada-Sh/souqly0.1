@@ -34,3 +34,6 @@ ops/backups/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Windows shortcuts
+*.lnk

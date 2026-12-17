@@ -6,10 +6,21 @@
   "type": "commonjs",
   "scripts": {
     "t01:workload": "node t01/02_workload.js",
-    "t01:collect": "node t01/03_collect.js"
+    "t01:collect": "node t01/03_collect.js",
+    "check": "node check-connections.js",
+    "migrate:status": "node schema/migrate.js status",
+    "migrate:plan": "node schema/migrate.js plan",
+    "migrate:up": "node schema/migrate.js up",
+    "migrate:down": "node schema/migrate.js down",
+    "verify:order-seq": "node schema/verify_order_seq.js",
+    "seed:users": "tsx schema/seed_users.ts"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^16.4.5",
     "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
   }
 }
