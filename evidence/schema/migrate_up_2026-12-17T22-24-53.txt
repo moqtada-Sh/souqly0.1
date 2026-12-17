@@ -1,0 +1,18 @@
+# up on shopdb_full as souqly_dba@localhost (MySQL 8.4.13-0ubuntu0.26.04.1) at 2026-12-17T22:24:52.032Z
+
+== 000_schema_migrations.sql
+   CREATE TABLE IF NOT EXISTS schema_migrations (                           0 rows, 143 ms
+   recorded 000_schema_migrations
+
+== 001_users.sql
+   CREATE TABLE IF NOT EXISTS users (                                       0 rows, 149 ms
+   recorded 001_users
+
+== 002_store_order_seq.sql
+   CREATE TABLE IF NOT EXISTS store_order_seq (                             0 rows, 133 ms
+   INSERT IGNORE INTO store_order_seq (store_id, next_seq)                  200 rows, 165 ms
+   recorded 002_store_order_seq
+
+== 003_idempotency_keys.sql
+   CREATE TABLE IF NOT EXISTS idempotency_keys (                            0 rows, 125 ms
+   recorded 003_idempotency_keys

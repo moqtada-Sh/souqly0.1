@@ -1,0 +1,20 @@
+# seed_users APPLY at 2026-12-17T22:25:07.574Z
+demo store "souqly-demo-store": will be created with a new demo tenant
+demo products: 12 (INSERT IGNORE on store_id+sku)
+demo customers: 5 (INSERT IGNORE on store_id+email)
+users: 1 admin, 201 merchants (200 real stores + demo),
+       50 customers (5 demo + 45 existing in stores 1, 2, 3, 10, 25, 50, 100, 150, 200)
+bcrypt cost 11; one hash (own salt) per user; password from backend/.env, not printed
+hashed 252 passwords in 6693 ms
+
+COMMIT. Rows inserted (0 = already there):
+  tenants          1
+  stores           1
+  products         12
+  customers        5
+  store_order_seq  1
+  users.admin      1
+  users.merchant   201
+  users.customer   50
+
+login sheet: backend/demo-logins.local.md (252 accounts)
